@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
 import instagram from './assets/svg/instagram.svg'
 import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/dm-sans/index.css'
+import '@fontsource-variable/dm-sans/wght-italic.css'
 import './style.css'
 import logo from './assets/svg/phold-logo.svg'
 import { Icon, Ribbon, Spark } from './Art'
@@ -13,30 +13,19 @@ const features = [
 ] as const
 
 const steps = [
-  ['Snap', 'Take a quick photo of anything you’re interested in.'],
+  ['Snap', 'Take a quick photo of any item you’re interested in.'],
   ['Chat', <>Send us the photo <br className="desktop"/>to ask anything.</>],
   ['Ship', 'Request shipping straight to your hotel or home.'],
   ['Buy', 'Reorder anytime online after returning home.'],
 ] as const
 
 const faq = [
-  ['Is it free? Why?', 'Yes! Sending snaps and getting info from us is 100% free, because this is a beta version. Feedback is always welcome as we improve the beta!'],
-  ['Is it safe? How can you tell?', 'It is completely safe because our beta version does not collect or store any confidential info from users. When we introduce critical features like payments in the upcoming official release, we will use a secure, industry-standard system.'],
+  ['Who is behind Phold?', "Phold is built by a Tokyo-based tech startup, Plenum. It's an experimental version designed to test new ideas, and we'd love your feedback to help us build the future of shopping."],
+  ['Is it free? Why?', <>Yes. Sending snaps and getting info from us is 100% free because this is an experimental version. <em>Your feedback means the world to us as we improve!</em></>],
+  ['Is it safe? How can you tell?', 'It is completely safe because our experimental version does not collect or store any confidential info from users. When we introduce critical features like payments in the upcoming release, we will use a secure, industry-standard system.'],
   ['When will shipping be supported?', 'Domestic and international shipping will be supported in the upcoming official release, which should be sometime soon!'],
-  ["Can I buy items from stores that don't have an online shop?", 'Yes! We handle the purchase on your behalf using the snaps you send, so you can buy items from any store – even without an online shop.'],
-]
-
-function Destination() {
-  const [world, setWorld] = useState<boolean | null>(null)
-  useEffect(() => {
-    const timer = window.setInterval(() => setWorld(previous => !previous), 2500)
-    return () => window.clearInterval(timer)
-  }, [])
-  return <strong className="destination" data-rotating={world !== null}>
-    <span className="japan" aria-hidden={!!world}>Japan.</span>
-    <span className="world" aria-hidden={!world}>the world.</span>
-  </strong>
-}
+  ["Will I still be able to buy items if the store doesn't have an online store?", 'Yes. We handle all the logistics on your behalf using the snaps you send, so you will be able to buy items from any store – even if they don’t have an online store.'],
+] as const
 
 function Hero() {
   return <section className="hero">
@@ -50,7 +39,7 @@ function Hero() {
         <em>Snap</em>, <em>ship</em>, <br className="mobile"/>and <br className="desktop"/>
         <em>buy</em> anytime <br className="mobile"/>from home.
       </h1>
-      <p>Your ultimate shopping<br className="mobile"/> companion across <Destination/></p>
+      <p>Just snap any item in Japan.<br/><strong>Boom!</strong> – it’s your personal online store.</p>
     </div>
     <a className="down" href="#features" aria-labelledby="why">
       <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M16 5V27M6 17L16 27L26 17"/></svg>
@@ -67,11 +56,17 @@ function Splash() {
 
 function App() {
   return <>
-    <header><a href="#top" aria-label="Phold"><span className="logo"><img src={logo} alt=""/></span><span className="wordmark">hold</span></a></header>
+    <header>
+      <a href="#top" aria-label="Phold Experimental">
+        <span className="logo"><img src={logo} alt=""/></span>
+        <span className="wordmark">hold</span>
+        <small>Experimental</small>
+      </a>
+    </header>
     <main id="top">
       <Hero/>
       <section id="features">
-        <h2 id="why">Why You'll Obsess Over It</h2>
+        <h2 id="why">Why You'll Love It</h2>
         <div className="features">
           {features.map(([title, description]) => <article key={description}>
             <h3><Splash/><span>{title}</span></h3>
@@ -87,7 +82,10 @@ function App() {
             return <li key={step} className={upcoming ? 'upcoming' : undefined}>
               <Icon name={step}/>
               <div>
-                <h3><span><span className="step-number" aria-hidden="true">{index + 1}. </span>{step}</span>{upcoming && <small>to be supported</small>}</h3>
+                <h3>
+                  <span><span className="step-number" aria-hidden="true">{index + 1}. </span>{step}</span>
+                  {upcoming ? <small>to be supported</small> : <small className="free">Free</small>}
+                </h3>
                 <p>{description}</p>
               </div>
             </li>
