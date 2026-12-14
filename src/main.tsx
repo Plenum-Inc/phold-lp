@@ -6,8 +6,6 @@ import './style.css'
 import logo from './assets/svg/phold-logo.svg'
 import { Icon, Ribbon, Spark } from './Art'
 
-const instagramUrl = import.meta.env.VITE_INSTAGRAM_URL?.trim() || undefined
-
 const features = [
   ['Ask us anything while you shop.', "Need help? Just send us a photo of any item. Our local experts instantly provide item details, pricing, and shipping options – giving you local insights that generic AI can't match."],
   [<>Enjoy <span style={{whiteSpace:'nowrap'}}>hands-free</span> travel.</>, 'Traveling light? Snap a photo of anything you like, and opt to have it shipped straight to your hotel or back home.'],
@@ -99,7 +97,7 @@ function App() {
       <section className="cta">
         <h2>Jump Right In</h2>
         <p>Feel free to send over a quick photo<br/> while you're traveling!</p>
-        <a href={instagramUrl} target="_blank" rel="noopener noreferrer" aria-disabled={!instagramUrl}>
+        <a href="https://www.instagram.com/phold.jp" target="_blank" rel="noopener noreferrer">
           <img src={instagram} alt=""/>
           Message on Instagram
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
