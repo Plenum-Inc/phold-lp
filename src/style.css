@@ -4,7 +4,8 @@ body,h1,h2,h3,p,ol { margin:0 }
 a { color:inherit }
 svg { display:block }
 header { position:fixed; top:0; left:0; padding:clamp(14px,2vw,32px) 3.5vw; z-index:5; pointer-events:none }
-header a { display:flex; align-items:center; gap:.065em; padding:5px 10px; background:#fdfdfd; border-radius:12px; font-size:clamp(24px,2.3vw,38px); font-weight:820; letter-spacing:-.025em; line-height:1; text-decoration:none; pointer-events:auto }
+header a { display:grid; grid-template-columns:auto auto; align-items:center; gap:3px .065em; padding:5px 10px; background:#fdfdfd; border-radius:12px; font-size:clamp(24px,2.3vw,38px); font-weight:820; letter-spacing:-.025em; line-height:1; text-decoration:none; pointer-events:auto }
+header small { grid-column:1 / -1; font-size:.4em; font-style:italic; font-weight:650; letter-spacing:0; text-align:center; color:#555 }
 header .logo { width:.52em; height:.76em; overflow:hidden; display:grid; place-content:center }
 header .wordmark { font-size:.99em; translate:0 .025em }
 header img { width:1.9em }
@@ -25,21 +26,11 @@ header img { width:1.9em }
 .bag .spark { right:auto; left:-34%; top:13% }
 .bag .spark + .spark { left:-42%; top:43% }
 h1 { font-size:min(7.5vw,12svh); letter-spacing:-.066em; line-height:1.15; font-weight:830 }
-em { font-style:normal; position:relative }
-em::before { content:''; position:absolute; inset:28% -.04em 9%; background:#ffda42; rotate:-4deg; border-radius:12% 6% 14% 5%; z-index:-1 }
-em:nth-of-type(2)::before { background:#ff9ccb; rotate:4deg }
-em:nth-of-type(3)::before { background:#96e8bc; rotate:-5deg }
-.japan { color:#db2343 }
-.world { color:#2452e9 }
-.destination { display:inline-grid; text-align:left; white-space:nowrap }
-.destination span { grid-area:1 / 1 }
-.destination [aria-hidden="true"] { opacity:0 }
-@media(prefers-reduced-motion:no-preference) {
-  .destination[data-rotating="true"] [aria-hidden="false"] { animation:rise-in .36s ease-out }
-  .destination[data-rotating="true"] [aria-hidden="true"] { animation:rise-out .25s ease-in }
-  @keyframes rise-in { from { opacity:0; translate:0 .55em } }
-  @keyframes rise-out { from { opacity:1 } to { opacity:0; translate:0 -.55em } }
-}
+h1 em { font-style:normal; position:relative }
+h1 em::before { content:''; position:absolute; inset:28% -.04em 9%; background:#ffda42; rotate:-4deg; border-radius:12% 6% 14% 5%; z-index:-1 }
+h1 em:nth-of-type(2)::before { background:#ff9ccb; rotate:4deg }
+h1 em:nth-of-type(3)::before { background:#96e8bc; rotate:-5deg }
+.copy strong { color:#ed203d; font-weight:900; display:inline-block; rotate:-5deg }
 .copy p { margin-top:min(3vw,5vh); font-weight:500; font-size:min(2.1vw,3.6svh); letter-spacing:-.04em }
 .mobile { display:none }
 .down { position:absolute; bottom:4%; width:48px; padding:9px; border:2px solid; border-radius:50%; background:#fdfdfd; transition:color .25s,background .25s }
@@ -72,6 +63,7 @@ li p { margin:8px auto 0; max-width:24ch; text-wrap:balance }
 .upcoming svg { opacity:.46 }
 .upcoming div { color:#72747a }
 li small { background:#eff0f4; padding:4px 7px; color:#60626a; font-size:11px; font-weight:600; letter-spacing:0; border-radius:20px }
+li .free { background:#ffda42; color:#111; font-size:13px; font-weight:850; padding:3px 12px; rotate:-5deg; box-shadow:0 1px rgb(17 17 17 / 25%) }
 section.cta { text-align:center }
 .cta h2 { margin-bottom:clamp(28px,3vw,42px) }
 .cta p { font-weight:500 }
@@ -84,6 +76,15 @@ section.cta { text-align:center }
 }
 .cta img { width:24px; filter:invert(1) }
 .cta svg { width:20px }
+@media (prefers-reduced-motion: no-preference) {
+  .cta a { animation: sway 2.5s ease-in-out infinite }
+  @keyframes sway {
+    0%, 38%, 100% { transform: rotate(0) }
+    8% { transform: rotate(-3deg) }
+    18% { transform: rotate(3deg) }
+    29% { transform: rotate(-1.5deg) }
+  }
+}
 section.faq { max-width:920px }
 details { border-top:2px solid }
 details:last-child { border-bottom:2px solid }
@@ -107,7 +108,7 @@ footer a { text-underline-offset:3px }
   .desktop { display:none }
   .mobile { display:initial }
   h1 { font-size:min(12vw,8svh); line-height:1.14 }
-  .copy p { font-size:min(5.1vw,3.4svh); line-height:1.25; margin-top:22px }
+  .copy p { font-size:min(4.9vw,3.4svh); line-height:1.25; margin-top:22px }
   .ribbon { width:87%; height:32%; stroke-width:.86 }
   .ribbon:nth-child(2) { left:-23% }
   .hero>div:not(.copy) { width:min(20vw,12svh); filter:drop-shadow(0 2px 0 #111) }
@@ -117,7 +118,7 @@ footer a { text-underline-offset:3px }
   .hero .box { bottom:clamp(11%, 50% - 57vw, 24%); left:14% }
   .down { width:42px; bottom:3% }
   section:not(.hero) { width:min(89%,500px); padding-top:44px }
-  #features { scroll-margin-top:20px }
+  #features { scroll-margin-top:30px }
   h2 { font-size:min(6.1vw,30px); margin-bottom:22px }
   .features,ol { flex-direction:column; gap:20px }
   ol { gap:34px }
