@@ -1,15 +1,12 @@
 import instagram from './assets/svg/instagram.svg'
-import { createRoot } from 'react-dom/client'
-import '@fontsource-variable/dm-sans/index.css'
-import '@fontsource-variable/dm-sans/wght-italic.css'
-import './style.css'
+import { renderToStaticMarkup } from 'react-dom/server'
 import logo from './assets/svg/phold-logo.svg'
 import { Icon, Ribbon, Spark } from './Art'
 
 const features = [
   ['Ask us anything while you shop.', "Need help? Just send us a photo of any item. Our local experts instantly provide item details, pricing, and shipping options – giving you local insights that generic AI can't match."],
   [<>Enjoy <span style={{whiteSpace:'nowrap'}}>hands-free</span> travel.</>, 'Traveling light? Snap a photo of anything you like, and opt to have it shipped straight to your hotel or back home.'],
-  ['Shop your trip favorites back home.', 'Want it later? Snap a photo of any in-store item to make it buyable online – and reorder anytime from home.'],
+  ['Shop your Japan favorites from home.', 'Want it later? Snap a photo of any in-store item to make it available to buy online – and reorder anytime from home.'],
 ] as const
 
 const steps = [
@@ -20,9 +17,9 @@ const steps = [
 ] as const
 
 const faq = [
-  ['Who is behind Phold?', "Phold is built by a Tokyo-based tech startup, Plenum. It's an experimental version designed to test new ideas, and we'd love your feedback to help us build the future of shopping."],
+  ['Who’s behind Phold?', <>Phold is built by a Tokyo-based tech startup, <a href="https://plenum.co.jp/" target="_blank" rel="noopener noreferrer">Plenum</a>. It's an experimental version designed to test new ideas, and we'd love your feedback to help us build the future of shopping.</>],
   ['Is it free? Why?', <>Yes. Sending snaps and getting info from us is 100% free because this is an experimental version. <em>Your feedback means the world to us as we improve!</em></>],
-  ['Is it safe? How can you tell?', 'It is completely safe because our experimental version does not collect or store any confidential info from users. When we introduce critical features like payments in the upcoming release, we will use a secure, industry-standard system.'],
+  ['How do you protect my privacy?', 'It is safe because our experimental version does not collect or store any confidential info from users. When we introduce critical features like payments in the upcoming release, we will use a secure, industry-standard system.'],
   ['When will shipping be supported?', 'Domestic and international shipping will be supported in the upcoming official release, which should be sometime soon!'],
   ["Will I still be able to buy items if the store doesn't have an online store?", 'Yes. We handle all the logistics on your behalf using the snaps you send, so you will be able to buy items from any store – even if they don’t have an online store.'],
 ] as const
@@ -84,7 +81,7 @@ function App() {
               <div>
                 <h3>
                   <span><span className="step-number" aria-hidden="true">{index + 1}. </span>{step}</span>
-                  {upcoming ? <small>to be supported</small> : <small className="free">Free</small>}
+                  {upcoming ? <small>Coming soon</small> : <small className="free">Free</small>}
                 </h3>
                 <p>{description}</p>
               </div>
@@ -111,9 +108,9 @@ function App() {
       </section>
     </main>
     <footer>
-      <small>© 2026 <a href="https://plenum.co.jp/" target="_blank" rel="noopener noreferrer">Plenum Inc.</a> All rights reserved.</small>
+      <small>© 2026 Plenum Inc. All rights reserved.</small>
     </footer>
   </>
 }
 
-createRoot(document.getElementById('root')!).render(<App/>)
+export const markup = renderToStaticMarkup(<App/>)
