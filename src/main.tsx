@@ -4,21 +4,21 @@ import logo from './assets/svg/phold-logo.svg'
 import { Icon, Ribbon, Spark } from './Art'
 
 const features = [
-  ['Ask us anything while you shop.', "Need help? Just send us a photo of any item. Our local experts instantly provide item details, pricing, and shipping options – giving you local insights that generic AI can't match."],
-  [<>Enjoy <span style={{whiteSpace:'nowrap'}}>hands-free</span> travel.</>, 'Traveling light? Snap a photo of anything you like, and opt to have it shipped straight to your hotel or back home.'],
-  ['Shop your Japan favorites from home.', 'Want it later? Snap a photo of any in-store item to make it available to buy online – and reorder anytime from home.'],
+  ['Your free shopping helper in Japan', "Share a photo of any item you're eyeing. Our local experts quickly chime in with helpful tips — like availability back home and real reviews in Japan."],
+  ['Travel light in a smart way', 'Something fragile or heavy catching your eye? A single photo is all it takes to ship it straight to your hotel or back home — at a great price.'],
+  ['Your shoppable map of Japan', 'Collect photos of your favorite finds to unlock a custom shop made from the places you visit around Japan — and shop anytime from home.'],
 ] as const
 
 const steps = [
-  ['Snap', 'Take a quick photo of any item you’re interested in.'],
-  ['Chat', <>Send us the photo <br className="desktop"/>to ask anything.</>],
+  ['Snap', 'Take a quick photo of any item while you shop or dine.'],
+  ['Chat', 'Send us the photo for local insights.'],
   ['Ship', 'Request shipping straight to your hotel or home.'],
-  ['Buy', 'Reorder anytime online after returning home.'],
+  ['Shop', 'Shop your favorite finds anytime from home.'],
 ] as const
 
 const faq = [
-  ['Who’s behind Phold?', <>Phold is built by a Tokyo-based tech startup, <a href="https://plenum.co.jp/" target="_blank" rel="noopener noreferrer">Plenum</a>. It's an experimental version designed to test new ideas, and we'd love your feedback to help us build the future of shopping.</>],
-  ['Is it free? Why?', <>Yes. Sending snaps and getting info from us is 100% free because this is an experimental version. <em>Your feedback means the world to us as we improve!</em></>],
+  ['Who’s behind Phold?', <>Phold is built by a Tokyo-based tech startup, <a href="https://plenum.co.jp/" target="_blank" rel="noopener noreferrer">Plenum</a>. It's an experimental version designed to test new ideas, and we'd love your feedback to help us build the future of cross-border shopping.</>],
+  ['Is it free? Why?', 'Sending photos and getting tips from us is 100% free while we’re in early access. Your feedback means the world to us as we improve!'],
   ['How do you protect my privacy?', 'It is safe because our experimental version does not collect or store any confidential info from users. When we introduce critical features like payments in the upcoming release, we will use a secure, industry-standard system.'],
   ['When will shipping be supported?', 'Domestic and international shipping will be supported in the upcoming official release, which should be sometime soon!'],
   ["Will I still be able to buy items if the store doesn't have an online store?", 'Yes. We handle all the logistics on your behalf using the snaps you send, so you will be able to buy items from any store – even if they don’t have an online store.'],
@@ -27,14 +27,14 @@ const faq = [
 function Hero() {
   return <section className="hero">
     <Ribbon/><Ribbon/>
-    <div className="camera"><Icon name="Snap"/><Spark/><Spark/></div>
-    <div className="plane"><Icon name="Plane"/></div>
+    <div className="phone"><Icon name="Snap"/><Spark/><Spark/></div>
+    <div className="bubble"><Icon name="Chat"/></div>
     <div className="box"><Icon name="Ship"/></div>
-    <div className="bag"><Icon name="Buy"/><Spark/><Spark/></div>
+    <div className="glass"><Icon name="Shop"/><Spark/><Spark/></div>
     <div className="copy">
       <h1>
         <em>Snap</em>, <em>ship</em>, <br className="mobile"/>and <br className="desktop"/>
-        <em>buy</em> anytime <br className="mobile"/>from home.
+        <em>shop</em> anytime <br className="mobile"/>from home.
       </h1>
       <p>Just snap any item in Japan.<br/><strong>Boom!</strong> – it’s your personal online store.</p>
     </div>
@@ -75,7 +75,7 @@ function App() {
         <h2>How to Use It</h2>
         <ol>
           {steps.map(([step, description], index) => {
-            const upcoming = step === 'Ship' || step === 'Buy'
+            const upcoming = step === 'Ship' || step === 'Shop'
             return <li key={step} className={upcoming ? 'upcoming' : undefined}>
               <Icon name={step}/>
               <div>
@@ -91,14 +91,24 @@ function App() {
       </section>
       <section className="cta">
         <h2>Jump Right In</h2>
-        <p>Feel free to send over a quick photo<br/> while you're traveling!</p>
-        <a href="https://www.instagram.com/phold.jp" target="_blank" rel="noopener noreferrer">
-          <img src={instagram} alt=""/>
-          Message on Instagram
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M5 19 19 5M6 5h13v13"/>
-          </svg>
-        </a>
+        <div className="cta-options">
+          <div>
+            <p>Feel free to send over a quick photo<br/> while you're traveling in Japan.</p>
+            <a href="https://www.instagram.com/phold.jp" target="_blank" rel="noopener noreferrer">
+              <img src={instagram} alt=""/>
+              Message on Instagram
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 19 19 5M6 5h13v13"/>
+              </svg>
+            </a>
+          </div>
+          <form action="https://formsubmit.co/contact@plenum.co.jp" method="post" aria-label="Join the waitlist">
+            <p>We're launching soon — join the waitlist to get early access.</p>
+            <input type="hidden" name="_subject" value="Phold waitlist signup"/>
+            <input type="email" name="email" autoComplete="email" aria-label="Email address" placeholder="Email address" required/>
+            <button type="submit">Sign up for the waitlist</button>
+          </form>
+        </div>
       </section>
       <section className="faq">
         <h2>Got Questions?</h2>

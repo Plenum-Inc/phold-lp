@@ -7,7 +7,7 @@ body,h1,h2,h3,p,ol { margin:0 }
 a { color:inherit }
 svg { display:block }
 header { position:fixed; top:0; left:0; padding:clamp(14px,2vw,32px) 3.5vw; z-index:5; pointer-events:none }
-header a { display:grid; grid-template-columns:auto auto; align-items:center; gap:3px .065em; padding:5px 10px; background:#fdfdfd; border-radius:12px; font-size:clamp(24px,2.3vw,38px); font-weight:820; letter-spacing:-.025em; line-height:1; text-decoration:none; pointer-events:auto }
+header a { display:grid; grid-template-columns:auto auto; align-items:center; gap:3px .01em; padding:5px 10px; background:#fdfdfd; border-radius:12px; font-size:clamp(24px,2.3vw,38px); font-weight:820; letter-spacing:-.025em; line-height:1; text-decoration:none; pointer-events:auto }
 header small { grid-column:1 / -1; font-size:.4em; font-style:italic; font-weight:650; letter-spacing:0; text-align:center; color:#555 }
 header .logo { width:.52em; height:.76em; overflow:hidden; display:grid; place-content:center }
 header .wordmark { font-size:.99em; translate:0 .025em }
@@ -19,15 +19,15 @@ header img { width:1.9em }
 @keyframes flow { to { transform:translate(2%, -4%) skewX(6deg) scaleY(.92) } }
 .hero>div:not(.copy) { position:absolute; width:min(10vw,16svh); animation:bob 4s ease-in-out infinite alternate; filter:drop-shadow(0 4px 0 #111) }
 @keyframes bob { to { translate:0 -7px; transform:rotate(4deg) } }
-.hero .camera { top:14%; left:14%; rotate:-15deg }
-.hero .bag { bottom:12%; right:14%; rotate:13deg }
+.hero .phone { top:14%; left:14%; rotate:-15deg }
+.hero .glass { bottom:12%; right:14%; rotate:13deg }
 .hero .box { bottom:14%; left:18%; rotate:-12deg }
-.hero .plane { top:15%; right:18%; rotate:6deg }
+.hero .bubble { top:15%; right:18%; rotate:6deg }
 .hero>div:nth-child(even) { animation-delay:-2.4s }
 .spark { position:absolute; width:27%; top:-5%; right:-29% }
 .spark + .spark { width:15%; top:26%; right:-38%; color:var(--blue) }
-.bag .spark { right:auto; left:-34%; top:13% }
-.bag .spark + .spark { left:-42%; top:43% }
+.glass .spark { right:auto; left:-34%; top:13% }
+.glass .spark + .spark { left:-42%; top:43% }
 h1 { font-size:min(7.5vw,12svh); letter-spacing:-.066em; line-height:1.15; font-weight:830 }
 h1 em { font-style:normal; position:relative }
 h1 em::before { content:''; position:absolute; inset:28% -.04em 9%; background:#ffda42; rotate:-4deg; border-radius:12% 6% 14% 5%; z-index:-1 }
@@ -69,25 +69,27 @@ li small { background:#eff0f4; padding:4px 7px; color:#60626a; font-size:11px; f
 li .free { background:#ffda42; color:#111; font-size:13px; font-weight:850; padding:3px 12px; rotate:-5deg; box-shadow:0 1px rgb(17 17 17 / 25%) }
 section.cta { text-align:center }
 .cta h2 { margin-bottom:clamp(28px,3vw,42px) }
-.cta p { font-weight:500 }
-.cta a {
+.cta-options { display:grid; grid-template-columns:1fr 1fr; max-width:1100px; margin:auto }
+.cta-options > * { display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:12px 4% }
+.cta p { font-weight:400; max-width:34ch; text-wrap:balance }
+.cta form { border-left:2px solid #ccc }
+@media(min-width:761px) {
+  .cta-options > div { padding-left:0 }
+  .cta form { padding-right:0 }
+}
+.cta input[type=email] { width:min(100%,320px); border:2px solid #111; border-radius:10px; margin-top:20px; padding:13px 22px; font:inherit }
+.cta button { margin-top:12px; cursor:pointer; background:#ffda42; color:#111; width:min(100%,320px) }
+.cta button:hover { background:#ffcb12 }
+.cta a { margin-top:24px; background:var(--blue); color:white }
+.cta a,.cta button {
   text-decoration:none;
   display:inline-flex; align-items:center; justify-content:center; gap:12px;
-  margin-top:24px; padding:16px 26px; border:2px solid #111; border-radius:40px;
-  background:var(--blue); color:white; opacity:1; box-shadow:0 4px #111;
+  min-height:60px; padding:16px 22px; border:2px solid #111; border-radius:40px;
+  box-shadow:0 4px #111;
   font:inherit; font-size:18px; font-weight:700; letter-spacing:-.025em;
 }
 .cta img { width:24px; filter:invert(1) }
 .cta svg { width:20px }
-@media (prefers-reduced-motion: no-preference) {
-  .cta a { animation: sway 2.5s ease-in-out infinite }
-  @keyframes sway {
-    0%, 38%, 100% { transform: rotate(0) }
-    8% { transform: rotate(-3deg) }
-    18% { transform: rotate(3deg) }
-    29% { transform: rotate(-1.5deg) }
-  }
-}
 section.faq { max-width:920px }
 details { border-top:2px solid }
 details:last-child { border-bottom:2px solid }
@@ -115,9 +117,9 @@ footer small { display:block; font-size:12px; color:#666 }
   .ribbon { width:87%; height:32%; stroke-width:.86 }
   .ribbon:nth-child(2) { left:-23% }
   .hero>div:not(.copy) { width:min(20vw,12svh); filter:drop-shadow(0 2px 0 #111) }
-  .hero .camera { left:13%; top:clamp(12%, 50% - 56vw, 25%) }
-  .hero .plane { right:14%; top:clamp(11%, 50% - 57vw, 24%) }
-  .hero .bag { bottom:clamp(11%, 50% - 58vw, 23%); right:13% }
+  .hero .phone { left:13%; top:clamp(12%, 50% - 56vw, 25%) }
+  .hero .bubble { right:14%; top:clamp(11%, 50% - 57vw, 24%) }
+  .hero .glass { bottom:clamp(11%, 50% - 58vw, 23%); right:13% }
   .hero .box { bottom:clamp(11%, 50% - 57vw, 24%); left:14% }
   .down { width:42px; bottom:3% }
   section:not(.hero) { width:min(89%,500px); padding-top:44px }
@@ -138,6 +140,9 @@ footer small { display:block; font-size:12px; color:#666 }
   li+li:before { display:none }
   .step-number { display:inline }
   section.cta { padding:72px 0 32px }
+  .cta-options { grid-template-columns:1fr; gap:38px }
+  .cta-options > * { padding:0 }
+  .cta form { border:0; border-top:2px solid #ccc; padding-top:34px }
   .cta a { width:min(100%,320px); margin-top:28px; padding-inline:12px; gap:10px; font-size:min(4.7vw,18px) }
   summary { font-size:18px; padding:15px 0; gap:12px; line-height:1.25 }
   details p { padding:0 0 16px }
