@@ -4,14 +4,14 @@ import logo from './assets/svg/phold-logo.svg'
 import { Icon, Ribbon, Spark } from './Art'
 
 const features = [
-  ['Your free shopping helper in Japan', "Share a photo of any item you're eyeing. Our local experts quickly chime in with helpful tips — like availability back home and real reviews in Japan."],
-  ['Travel light in a smart way', 'Something fragile or heavy catching your eye? A single photo is all it takes to ship it straight to your hotel or back home — at a great price.'],
+  ['Your free shopping assistant in Japan', "Share a photo of any item you're eyeing. Our local experts quickly chime in with helpful tips — like availability back home and authentic reviews from Japanese shoppers."],
+  ['Travel smarter, pack lighter', 'Deciding on something fragile or heavy? A single photo is all it takes to ship it straight to your hotel or back home — at a great price.'],
   ['Your shoppable map of Japan', 'Collect photos of your favorite finds to unlock a custom shop made from the places you visit around Japan — and shop anytime from home.'],
 ] as const
 
 const steps = [
   ['Snap', 'Take a quick photo of any item while you shop or dine.'],
-  ['Chat', 'Send us the photo for local insights.'],
+  ['Chat', <>Send us the photo <br className="desktop"/>for helpful tips.</>],
   ['Ship', 'Request shipping straight to your hotel or home.'],
   ['Shop', 'Shop your favorite finds anytime from home.'],
 ] as const
@@ -19,8 +19,8 @@ const steps = [
 const faq = [
   ['Who’s behind Phold?', <>Phold is built by a Tokyo-based tech startup, <a href="https://plenum.co.jp/" target="_blank" rel="noopener noreferrer">Plenum</a>. It's an experimental version designed to test new ideas, and we'd love your feedback to help us build the future of cross-border shopping.</>],
   ['Is it free? Why?', 'Sending photos and getting tips from us is 100% free while we’re in early access. Your feedback means the world to us as we improve!'],
-  ['How do you protect my privacy?', 'It is safe because our experimental version does not collect or store any confidential info from users. When we introduce critical features like payments in the upcoming release, we will use a secure, industry-standard system.'],
-  ['When will shipping be supported?', 'Domestic and international shipping will be supported in the upcoming official release, which should be sometime soon!'],
+  ['How do you protect my privacy?', 'Other than email addresses for the waitlist, our experimental version does not collect or store any personal information from users. When we introduce critical features like payments in the upcoming release, we will use a secure, industry-standard system.'],
+  ['When will shipping be available?', 'Domestic and international shipping will be available in the upcoming official release, which should be sometime soon!'],
   ["Will I still be able to buy items if the store doesn't have an online store?", 'Yes. We handle all the logistics on your behalf using the snaps you send, so you will be able to buy items from any store – even if they don’t have an online store.'],
 ] as const
 
@@ -93,7 +93,7 @@ function App() {
         <h2>Jump Right In</h2>
         <div className="cta-options">
           <div>
-            <p>Feel free to send over a quick photo<br/> while you're traveling in Japan.</p>
+            <p>Feel free to send us a photo<br/> while you're traveling in Japan.</p>
             <a href="https://www.instagram.com/phold.jp" target="_blank" rel="noopener noreferrer">
               <img src={instagram} alt=""/>
               Message on Instagram
@@ -102,11 +102,12 @@ function App() {
               </svg>
             </a>
           </div>
-          <form action="https://formsubmit.co/contact@plenum.co.jp" method="post" aria-label="Join the waitlist">
-            <p>We're launching soon — join the waitlist to get early access.</p>
-            <input type="hidden" name="_subject" value="Phold waitlist signup"/>
-            <input type="email" name="email" autoComplete="email" aria-label="Email address" placeholder="Email address" required/>
-            <button type="submit">Sign up for the waitlist</button>
+          <form id="waitlist" autoComplete="off" action="https://submit-form.com/NjL04Svev" method="post" aria-label="Join the waitlist">
+            <p>We're launching soon<br/> — join the waitlist to get early access.</p>
+            <input type="hidden" name="_email.subject" value="Phold waitlist signup"/>
+            <input type="email" name="email" autoComplete="email" aria-label="Email address" placeholder="Your email address" required/>
+            <button type="submit"><span role="status">Sign up for the waitlist</span></button>
+            <small className="waitlist-message" role="status"></small>
           </form>
         </div>
       </section>
